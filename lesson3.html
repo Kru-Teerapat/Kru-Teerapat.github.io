@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บทที่ 3 การใช้อัลกอริทึมในการแก้ปัญหา - วิทยาการคำนวณ ป.6</title>
+    <meta name="description" content="บทที่ 3 การใช้อัลกอริทึมในการแก้ปัญหา การเขียนลำดับขั้นตอน Flowchart และ Pseudocode เบื้องต้น">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <i class="fa-solid fa-code"></i>
+                <span>ComSci ป.6</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="index.html#lessons">บทเรียน</a></li>
+                <li><a href="quiz.html">แบบทดสอบ</a></li>
+                <li><a href="game.html">คลังเกม</a></li>
+            </ul>
+            <div class="user-status glass-panel">
+                <div class="user-level" id="user-level-display">Lvl 1</div>
+                <div>
+                    <span class="user-xp" id="user-xp-display">0 XP</span>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="xp-progress-bar" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <main class="container lesson-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="lesson-sidebar glass-panel">
+            <h3>สารบัญหน่วยที่ 1</h3>
+            <ul>
+                <li><a href="lesson1.html"><i class="fa-solid fa-list-ol"></i> บทที่ 1 การแก้ปัญหาอย่างเป็นขั้นตอน</a></li>
+                <li><a href="lesson2.html"><i class="fa-solid fa-brain"></i> บทที่ 2 เหตุผลเชิงตรรกะ</a></li>
+                <li><a href="lesson3.html" class="active"><i class="fa-solid fa-diagram-project"></i> บทที่ 3 อัลกอริทึม</a></li>
+                <hr style="margin: 1rem 0; border: 0; border-top: 1px solid var(--glass-border);">
+                <li><a href="quiz.html"><i class="fa-solid fa-clipboard-question"></i> แบบทดสอบ</a></li>
+                <li><a href="game.html"><i class="fa-solid fa-gamepad"></i> เกม Interactive</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <article class="lesson-content glass-panel">
+            <h1>บทที่ 3: การใช้อัลกอริทึมในการแก้ปัญหา</h1>
+            <p><strong>อัลกอริทึม (Algorithm)</strong> คือ กระบวนการแก้ปัญหาที่สามารถอธิบายออกมาเป็นขั้นตอนที่ชัดเจน เมื่อทำตามขั้นตอนแล้วจะได้ผลลัพธ์ตามที่ต้องการเสมอ</p>
+
+            <!-- Video Section -->
+            <h2>1. วิดีโอแนะนำ: อัลกอริทึมรอบตัวเรา</h2>
+            <div class="video-container">
+                <div style="width: 100%; height: 100%; background: #333; display: flex; justify-content: center; align-items: center; color: white;">
+                    <i class="fa-brands fa-youtube" style="font-size: 4rem; color: #ff0000; cursor: pointer;"></i>
+                </div>
+            </div>
+
+            <!-- Content Sections -->
+            <h2>2. การแสดงอัลกอริทึม</h2>
+            <p>เราสามารถแสดงอัลกอริทึมได้หลายวิธี แต่ที่นิยมใช้มี 2 วิธีหลักๆ คือ:</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                <div class="glass-panel" style="padding: 1.5rem;">
+                    <h3 style="color: var(--secondary);"><i class="fa-solid fa-align-left"></i> รหัสจำลอง (Pseudocode)</h3>
+                    <p>การเขียนข้อความที่เรียบง่ายเพื่ออธิบายขั้นตอนการทำงาน คล้ายภาษาคนแต่มีความเป็นระบบ</p>
+                    <div style="background: rgba(0,0,0,0.05); padding: 1rem; border-radius: 10px; font-family: monospace;">
+                        เริ่มต้น<br>
+                        1. เทน้ำใส่แก้ว<br>
+                        2. ใส่ผงโอวัลติน 2 ช้อน<br>
+                        3. เติมน้ำร้อนครึ่งแก้ว<br>
+                        4. คนให้เข้ากัน<br>
+                        จบการทำงาน
+                    </div>
+                </div>
+                <div class="glass-panel" style="padding: 1.5rem;">
+                    <h3 style="color: var(--primary);"><i class="fa-solid fa-diagram-project"></i> ผังงาน (Flowchart)</h3>
+                    <p>การใช้สัญลักษณ์รูปทรงเรขาคณิตเพื่อแสดงขั้นตอนการทำงาน ทำให้มองเห็นภาพรวมได้ชัดเจน</p>
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <i class="fa-regular fa-square" style="font-size: 2rem;"></i> <i class="fa-solid fa-arrow-right"></i> <i class="fa-solid fa-diamond" style="font-size: 2rem;"></i> <i class="fa-solid fa-arrow-right"></i> <i class="fa-regular fa-circle" style="font-size: 2rem;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scenario-box">
+                <h4><i class="fa-solid fa-cookie-bite"></i> ตัวอย่าง: อัลกอริทึมการทอดไข่เจียว</h4>
+                <ol style="margin-left: 2rem; line-height: 2;">
+                    <li>ตอกไข่ใส่ชาม</li>
+                    <li>ใส่เครื่องปรุง (น้ำปลา/ซีอิ๊ว)</li>
+                    <li>ตีไข่ให้เข้ากัน</li>
+                    <li>ตั้งกระทะ เทน้ำมัน รอน้ำมันร้อน</li>
+                    <li>เทไข่ลงไปทอด</li>
+                    <li>รอจนสุกแล้วพลิกด้าน</li>
+                    <li>ตักใส่จาน</li>
+                </ol>
+            </div>
+
+            <!-- Complete Action -->
+            <button class="btn btn-primary complete-lesson-btn" onclick="completeLesson(3)">
+                <i class="fa-solid fa-flag-checkered"></i> เรียนจบหน่วยการเรียนรู้ รับ 100 XP!
+            </button>
+        </article>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        function completeLesson(lessonNumber) {
+            if (!userData.completedLessons.includes(lessonNumber)) {
+                userData.completedLessons.push(lessonNumber);
+                addXP(100);
+                alert('ยินดีด้วย! คุณเรียนจบหน่วยการเรียนรู้ที่ 1 แล้ว ได้รับโบนัส 100 XP! ไปทำแบบทดสอบกันเถอะ!');
+                window.location.href = 'quiz.html';
+            } else {
+                alert('คุณได้เรียนจบบทนี้และรับ XP ไปแล้วครับ!');
+                window.location.href = 'quiz.html';
+            }
+        }
+    </script>
+</body>
+</html>

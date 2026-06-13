@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บทที่ 2 เหตุผลเชิงตรรกะ - วิทยาการคำนวณ ป.6</title>
+    <meta name="description" content="บทที่ 2 การใช้เหตุผลเชิงตรรกะในการแก้ปัญหา การคิดแบบเหตุและผล การตัดสินใจจากเงื่อนไข">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <i class="fa-solid fa-code"></i>
+                <span>ComSci ป.6</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="index.html#lessons">บทเรียน</a></li>
+                <li><a href="quiz.html">แบบทดสอบ</a></li>
+                <li><a href="game.html">คลังเกม</a></li>
+            </ul>
+            <div class="user-status glass-panel">
+                <div class="user-level" id="user-level-display">Lvl 1</div>
+                <div>
+                    <span class="user-xp" id="user-xp-display">0 XP</span>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="xp-progress-bar" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <main class="container lesson-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="lesson-sidebar glass-panel">
+            <h3>สารบัญหน่วยที่ 1</h3>
+            <ul>
+                <li><a href="lesson1.html"><i class="fa-solid fa-list-ol"></i> บทที่ 1 การแก้ปัญหาอย่างเป็นขั้นตอน</a></li>
+                <li><a href="lesson2.html" class="active"><i class="fa-solid fa-brain"></i> บทที่ 2 เหตุผลเชิงตรรกะ</a></li>
+                <li><a href="lesson3.html"><i class="fa-solid fa-diagram-project"></i> บทที่ 3 อัลกอริทึม</a></li>
+                <hr style="margin: 1rem 0; border: 0; border-top: 1px solid var(--glass-border);">
+                <li><a href="quiz.html"><i class="fa-solid fa-clipboard-question"></i> แบบทดสอบ</a></li>
+                <li><a href="game.html"><i class="fa-solid fa-gamepad"></i> เกม Interactive</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <article class="lesson-content glass-panel">
+            <h1>บทที่ 2: การใช้เหตุผลเชิงตรรกะในการแก้ปัญหา</h1>
+            <p><strong>เหตุผลเชิงตรรกะ (Logical Reasoning)</strong> คือ การใช้กฎเกณฑ์ เงื่อนไข หรือความจริงมาวิเคราะห์เพื่อหาสาเหตุหรือผลลัพธ์ของสิ่งต่างๆ อย่างมีเหตุผล ไม่ใช่การเดา</p>
+
+            <!-- Video Section -->
+            <h2>1. วิดีโอแนะนำ: การคิดแบบมีเหตุผลคืออะไร?</h2>
+            <div class="video-container">
+                <div style="width: 100%; height: 100%; background: #333; display: flex; justify-content: center; align-items: center; color: white;">
+                    <i class="fa-brands fa-youtube" style="font-size: 4rem; color: #ff0000; cursor: pointer;"></i>
+                </div>
+            </div>
+
+            <!-- Content Sections -->
+            <h2>2. การตัดสินใจจากเงื่อนไข</h2>
+            <p>ในบางครั้ง การแก้ปัญหาอาจมีเงื่อนไข (Condition) เข้ามาเกี่ยวข้อง เราต้องใช้เหตุผลเชิงตรรกะพิจารณาเงื่อนไขเหล่านั้นว่า <strong>"จริง (True)"</strong> หรือ <strong>"เท็จ (False)"</strong></p>
+
+            <div class="scenario-box">
+                <h4><i class="fa-solid fa-umbrella"></i> ตัวอย่างเงื่อนไขในชีวิตประจำวัน</h4>
+                <p><strong>ถ้า</strong> ฝนตก <strong>แล้ว</strong> ฉันจะกางร่ม</p>
+                <ul style="margin-left: 2rem;">
+                    <li>เหตุการณ์ที่เกิดขึ้น: ฝนตก (เป็น <strong>จริง</strong>) -> ผลลัพธ์: ฉันกางร่ม</li>
+                    <li>เหตุการณ์ที่เกิดขึ้น: ฝนไม่ตก (เป็น <strong>เท็จ</strong>) -> ผลลัพธ์: ฉันไม่กางร่ม</li>
+                </ul>
+            </div>
+
+            <h2>3. เกมฝึกตรรกะเบื้องต้น</h2>
+            <p>ลองพิจารณาความสัมพันธ์ต่อไปนี้แล้วหาคำตอบ:</p>
+            <div class="glass-panel" style="padding: 1.5rem; text-align: center; margin-bottom: 2rem; background: rgba(37, 99, 235, 0.05);">
+                <div style="font-size: 2rem; margin-bottom: 1rem;">🍎 + 🍎 = 10</div>
+                <div style="font-size: 2rem; margin-bottom: 1rem;">🍎 + 🍌 = 9</div>
+                <div style="font-size: 2rem; margin-bottom: 1rem;">🍌 + 🍇 = 7</div>
+                <div style="font-size: 2rem; font-weight: bold; color: var(--primary);">🍇 = ?</div>
+                
+                <div style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: center;">
+                    <button class="btn btn-secondary" onclick="checkLogic(2)">2</button>
+                    <button class="btn btn-secondary" onclick="checkLogic(3)">3</button>
+                    <button class="btn btn-secondary" onclick="checkLogic(4)">4</button>
+                </div>
+                <p id="logic-feedback" style="margin-top: 1rem; font-weight: bold;"></p>
+            </div>
+
+            <!-- Complete Action -->
+            <button class="btn btn-primary complete-lesson-btn" onclick="completeLesson(2)" id="btn-complete-lesson2" style="display: none;">
+                <i class="fa-solid fa-check-circle"></i> เรียนจบบทนี้ รับ 50 XP
+            </button>
+        </article>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        function checkLogic(answer) {
+            const feedback = document.getElementById('logic-feedback');
+            const btnComplete = document.getElementById('btn-complete-lesson2');
+            
+            if (answer === 3) {
+                feedback.innerHTML = '<span style="color: green;"><i class="fa-solid fa-circle-check"></i> ถูกต้อง! 🍎=5, 🍌=4, ดังนั้น 🍇=3</span>';
+                btnComplete.style.display = 'block';
+                addXP(10); // Bonus XP for answering correctly
+            } else {
+                feedback.innerHTML = '<span style="color: red;"><i class="fa-solid fa-circle-xmark"></i> ยังไม่ถูก ลองคิดดูใหม่นะ 🍎+🍎=10 แปลว่า 🍎=5</span>';
+            }
+        }
+
+        function completeLesson(lessonNumber) {
+            if (!userData.completedLessons.includes(lessonNumber)) {
+                userData.completedLessons.push(lessonNumber);
+                addXP(50);
+                alert('ยอดเยี่ยม! คุณเรียนจบบทที่ 2 และได้รับ 50 XP');
+                window.location.href = 'lesson3.html';
+            } else {
+                alert('คุณได้เรียนจบบทนี้และรับ XP ไปแล้วครับ!');
+                window.location.href = 'lesson3.html';
+            }
+        }
+    </script>
+</body>
+</html>

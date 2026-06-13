@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บทที่ 1 การแก้ปัญหาอย่างเป็นขั้นตอน - วิทยาการคำนวณ ป.6</title>
+    <meta name="description" content="บทที่ 1 การแก้ปัญหาอย่างเป็นขั้นตอน ความหมายของปัญหา การวิเคราะห์ปัญหา การวางแผน และขั้นตอนการแก้ปัญหา">
+    <meta name="keywords" content="แก้ปัญหาอย่างเป็นขั้นตอน, วิเคราะห์ปัญหา, วิทยาการคำนวณ ป.6">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <i class="fa-solid fa-code"></i>
+                <span>ComSci ป.6</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="index.html#lessons">บทเรียน</a></li>
+                <li><a href="quiz.html">แบบทดสอบ</a></li>
+                <li><a href="game.html">คลังเกม</a></li>
+            </ul>
+            <div class="user-status glass-panel">
+                <div class="user-level" id="user-level-display">Lvl 1</div>
+                <div>
+                    <span class="user-xp" id="user-xp-display">0 XP</span>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="xp-progress-bar" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <main class="container lesson-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="lesson-sidebar glass-panel">
+            <h3>สารบัญหน่วยที่ 1</h3>
+            <ul>
+                <li><a href="lesson1.html" class="active"><i class="fa-solid fa-list-ol"></i> บทที่ 1 การแก้ปัญหาอย่างเป็นขั้นตอน</a></li>
+                <li><a href="lesson2.html"><i class="fa-solid fa-brain"></i> บทที่ 2 เหตุผลเชิงตรรกะ</a></li>
+                <li><a href="lesson3.html"><i class="fa-solid fa-diagram-project"></i> บทที่ 3 อัลกอริทึม</a></li>
+                <hr style="margin: 1rem 0; border: 0; border-top: 1px solid var(--glass-border);">
+                <li><a href="quiz.html"><i class="fa-solid fa-clipboard-question"></i> แบบทดสอบ</a></li>
+                <li><a href="game.html"><i class="fa-solid fa-gamepad"></i> เกม Interactive</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <article class="lesson-content glass-panel">
+            <h1>บทที่ 1: การแก้ปัญหาอย่างเป็นขั้นตอน</h1>
+            <p>ในชีวิตประจำวัน เรามักพบกับปัญหาต่างๆ มากมาย การเรียนรู้วิธีการแก้ปัญหาอย่างเป็นขั้นตอนจะช่วยให้เราสามารถจัดการกับปัญหาเหล่านั้นได้อย่างมีประสิทธิภาพและรวดเร็ว</p>
+
+            <!-- Video Section -->
+            <h2>1. วิดีโอแนะนำ: การแก้ปัญหาคืออะไร?</h2>
+            <div class="video-container">
+                <!-- Placeholder for Video -->
+                <div style="width: 100%; height: 100%; background: #333; display: flex; justify-content: center; align-items: center; color: white;">
+                    <i class="fa-brands fa-youtube" style="font-size: 4rem; color: #ff0000; cursor: pointer;"></i>
+                </div>
+            </div>
+
+            <!-- Content Sections -->
+            <h2>2. ความหมายของการแก้ปัญหา</h2>
+            <p><strong>ปัญหา (Problem)</strong> คือ ข้อสงสัย อุปสรรค หรือสถานการณ์ที่ต้องการคำตอบหรือวิธีแก้ไข</p>
+            <p><strong>การแก้ปัญหา (Problem Solving)</strong> คือ กระบวนการค้นหาคำตอบหรือวิธีแก้ไขสถานการณ์นั้นๆ อย่างเป็นระบบ</p>
+
+            <h2>3. ขั้นตอนการแก้ปัญหา 4 ขั้นตอน</h2>
+            <p>ตามหลักการของการคิดเชิงคำนวณ เราสามารถแบ่งขั้นตอนการแก้ปัญหาออกเป็น 4 ขั้นตอน ดังนี้:</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                <div class="glass-panel" style="padding: 1rem;">
+                    <h3 style="color: var(--primary);"><i class="fa-solid fa-1"></i> วิเคราะห์และทำความเข้าใจปัญหา</h3>
+                    <p>พิจารณาว่าปัญหาคืออะไร มีข้อมูลอะไรบ้าง และเราต้องการผลลัพธ์แบบไหน</p>
+                </div>
+                <div class="glass-panel" style="padding: 1rem;">
+                    <h3 style="color: var(--secondary);"><i class="fa-solid fa-2"></i> วางแผนการแก้ปัญหา</h3>
+                    <p>คิดหาวิธีการหรือแนวทางในการแก้ปัญหา อาจนำความรู้หรือประสบการณ์เดิมมาใช้</p>
+                </div>
+                <div class="glass-panel" style="padding: 1rem;">
+                    <h3 style="color: var(--accent);"><i class="fa-solid fa-3"></i> ลงมือแก้ปัญหา</h3>
+                    <p>ดำเนินการตามแผนที่วางไว้ หากพบข้อผิดพลาดให้ปรับปรุงแก้ไข</p>
+                </div>
+                <div class="glass-panel" style="padding: 1rem;">
+                    <h3 style="color: var(--success);"><i class="fa-solid fa-4"></i> ตรวจสอบผลลัพธ์</h3>
+                    <p>ตรวจสอบว่าผลลัพธ์ที่ได้ตรงตามที่ต้องการหรือไม่ และปัญหานั้นได้รับการแก้ไขแล้วหรือยัง</p>
+                </div>
+            </div>
+
+            <!-- Scenario Box -->
+            <div class="scenario-box">
+                <h4><i class="fa-solid fa-lightbulb"></i> ตัวอย่างสถานการณ์ในชีวิตประจำวัน</h4>
+                <p><strong>สถานการณ์:</strong> นักเรียนตื่นสายและกลัวจะไปโรงเรียนไม่ทัน</p>
+                <ul style="margin-left: 2rem;">
+                    <li><strong>วิเคราะห์:</strong> ปัญหาคือตื่นสาย เป้าหมายคือไปโรงเรียนให้ทัน</li>
+                    <li><strong>วางแผน:</strong> อาบน้ำแต่งตัวให้เร็วขึ้น 5 นาที, กินขนมปังแทนข้าวเช้า, ให้ผู้ปกครองขับรถไปส่งแทนการเดิน</li>
+                    <li><strong>ลงมือทำ:</strong> รีบทำตามแผนที่วางไว้</li>
+                    <li><strong>ตรวจสอบ:</strong> ดูนาฬิกาเมื่อถึงโรงเรียนว่าทันเวลาเข้าแถวหรือไม่</li>
+                </ul>
+            </div>
+
+            <!-- Infographic Placeholder -->
+            <h2>4. Infographic สรุปการแก้ปัญหา</h2>
+            <div style="width: 100%; height: 300px; background: linear-gradient(135deg, var(--primary-light), var(--secondary)); border-radius: 15px; display: flex; justify-content: center; align-items: center; color: white; margin-bottom: 2rem;">
+                <i class="fa-solid fa-image" style="font-size: 3rem;"></i>&nbsp; พื้นที่สำหรับใส่รูปภาพ Infographic
+            </div>
+
+            <!-- Complete Action -->
+            <button class="btn btn-primary complete-lesson-btn" onclick="completeLesson(1)">
+                <i class="fa-solid fa-check-circle"></i> เรียนจบบทนี้ รับ 50 XP
+            </button>
+        </article>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Specific script for this lesson
+        function completeLesson(lessonNumber) {
+            if (!userData.completedLessons.includes(lessonNumber)) {
+                userData.completedLessons.push(lessonNumber);
+                addXP(50);
+                alert('ยินดีด้วย! คุณเรียนจบบทที่ 1 และได้รับ 50 XP');
+                window.location.href = 'lesson2.html';
+            } else {
+                alert('คุณได้เรียนจบบทนี้และรับ XP ไปแล้วครับ!');
+                window.location.href = 'lesson2.html';
+            }
+        }
+    </script>
+</body>
+</html>

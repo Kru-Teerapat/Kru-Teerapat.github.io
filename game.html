@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คลังเกมการศึกษา - วิทยาการคำนวณ ป.6</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .game-card {
+            text-align: center;
+            padding: 2rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .game-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        /* Drag and Drop Game Styles */
+        #game-area {
+            display: none;
+            margin-top: 2rem;
+        }
+        
+        .dnd-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .draggable-items, .drop-zones {
+            background: rgba(255,255,255,0.5);
+            padding: 1.5rem;
+            border-radius: 15px;
+            min-height: 400px;
+        }
+        
+        .drag-item {
+            background: var(--white);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            cursor: grab;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary);
+            font-weight: bold;
+        }
+        
+        .drop-zone {
+            background: rgba(0,0,0,0.05);
+            border: 2px dashed var(--text-light);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+        
+        .drop-zone.drag-over {
+            background: rgba(37, 99, 235, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .drop-zone.filled {
+            border-style: solid;
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .dnd-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <i class="fa-solid fa-code"></i>
+                <span>ComSci ป.6</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="index.html#lessons">บทเรียน</a></li>
+                <li><a href="quiz.html">แบบทดสอบ</a></li>
+                <li><a href="game.html" class="active">คลังเกม</a></li>
+            </ul>
+            <div class="user-status glass-panel">
+                <div class="user-level" id="user-level-display">Lvl 1</div>
+                <div>
+                    <span class="user-xp" id="user-xp-display">0 XP</span>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="xp-progress-bar" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 100px;">
+        
+        <div id="game-menu">
+            <div class="section-title">
+                <h2><i class="fa-solid fa-gamepad"></i> คลังเกมการศึกษา Interactive</h2>
+                <p>เลือกเกมที่คุณต้องการเล่นเพื่อฝึกทักษะการคิดเชิงคำนวณและสะสม XP!</p>
+            </div>
+            
+            <div class="games-grid">
+                <div class="game-card glass-panel" onclick="openGame('dragdrop')">
+                    <div class="game-icon"><i class="fa-solid fa-sort-numeric-down"></i></div>
+                    <h3>Drag & Drop จัดลำดับ</h3>
+                    <p>เรียงลำดับขั้นตอนการแก้ปัญหาให้ถูกต้อง</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;">เล่นเกม</button>
+                </div>
+                
+                <div class="game-card glass-panel" onclick="alert('เกมนี้กำลังอยู่ในช่วงพัฒนาครับ!')">
+                    <div class="game-icon"><i class="fa-solid fa-project-diagram"></i></div>
+                    <h3>เกมเรียง Flowchart</h3>
+                    <p>ลากสัญลักษณ์มาวางเพื่อสร้างผังงาน</p>
+                    <button class="btn btn-secondary" style="margin-top: 1rem;">Coming Soon</button>
+                </div>
+                
+                <div class="game-card glass-panel" onclick="alert('เกมนี้กำลังอยู่ในช่วงพัฒนาครับ!')">
+                    <div class="game-icon"><i class="fa-solid fa-puzzle-piece"></i></div>
+                    <h3>Escape Room</h3>
+                    <p>ไขปริศนาตรรกะเพื่อหนีออกจากห้อง</p>
+                    <button class="btn btn-accent" style="margin-top: 1rem;">Coming Soon</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-area" class="glass-panel" style="padding: 2rem;">
+            <button class="btn btn-secondary" onclick="closeGame()" style="margin-bottom: 2rem;">
+                <i class="fa-solid fa-arrow-left"></i> กลับไปหน้าเลือกเกม
+            </button>
+            
+            <h2 style="text-align: center; margin-bottom: 1rem;">เกมเรียงลำดับขั้นตอน: การทอดไข่เจียว</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">ลากข้อความทางซ้ายมือ มาวางในช่องทางขวามือตามลำดับ 1-5 ให้ถูกต้อง</p>
+            
+            <div class="dnd-container">
+                <div class="draggable-items" id="draggable-items">
+                    <!-- Items will be injected here -->
+                </div>
+                
+                <div class="drop-zones" id="drop-zones">
+                    <h3>ลำดับขั้นตอนที่ถูกต้อง</h3>
+                    <div class="drop-zone" data-step="1">วางขั้นตอนที่ 1 ที่นี่</div>
+                    <div class="drop-zone" data-step="2">วางขั้นตอนที่ 2 ที่นี่</div>
+                    <div class="drop-zone" data-step="3">วางขั้นตอนที่ 3 ที่นี่</div>
+                    <div class="drop-zone" data-step="4">วางขั้นตอนที่ 4 ที่นี่</div>
+                    <div class="drop-zone" data-step="5">วางขั้นตอนที่ 5 ที่นี่</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn btn-primary" id="check-game-btn" onclick="checkGame()" style="font-size: 1.2rem; padding: 1rem 2rem; display: none;">
+                    <i class="fa-solid fa-check-double"></i> ตรวจคำตอบ
+                </button>
+                <p id="game-feedback" style="margin-top: 1rem; font-size: 1.2rem; font-weight: bold;"></p>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

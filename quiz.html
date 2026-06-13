@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบทดสอบ - วิทยาการคำนวณ ป.6</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .quiz-container {
+            max-width: 800px;
+            margin: 100px auto 40px;
+            padding: 2rem;
+        }
+        
+        .question-card {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .question-card.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .option-btn {
+            text-align: left;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            border: 2px solid var(--glass-border);
+            background: rgba(255,255,255,0.5);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-th);
+        }
+        
+        .option-btn:hover {
+            background: var(--primary-light);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .option-btn.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary-dark);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        
+        .quiz-progress {
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        
+        #result-screen {
+            text-align: center;
+        }
+        
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 2rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .score-circle h2 {
+            color: white;
+            margin: 0;
+            font-size: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <i class="fa-solid fa-code"></i>
+                <span>ComSci ป.6</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="index.html#lessons">บทเรียน</a></li>
+                <li><a href="quiz.html" class="active">แบบทดสอบ</a></li>
+                <li><a href="game.html">คลังเกม</a></li>
+            </ul>
+            <div class="user-status glass-panel">
+                <div class="user-level" id="user-level-display">Lvl 1</div>
+                <div>
+                    <span class="user-xp" id="user-xp-display">0 XP</span>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="xp-progress-bar" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="quiz-container glass-panel">
+            
+            <div id="start-screen">
+                <h1 style="text-align: center; margin-bottom: 1rem;"><i class="fa-solid fa-clipboard-check"></i> แบบทดสอบวัดความรู้</h1>
+                <p style="text-align: center; margin-bottom: 2rem;">ทดสอบความรู้เกี่ยวกับ อัลกอริทึม และ เหตุผลเชิงตรรกะ จำนวน 5 ข้อ (ตัวอย่าง)<br>ทำคะแนนให้ดีเพื่อรับโบนัส XP!</p>
+                <div style="text-align: center;">
+                    <button class="btn btn-primary" onclick="startQuiz()" style="font-size: 1.2rem; padding: 1rem 2rem;">
+                        <i class="fa-solid fa-play"></i> เริ่มทำแบบทดสอบ
+                    </button>
+                </div>
+            </div>
+
+            <div id="quiz-screen" style="display: none;">
+                <div class="quiz-header">
+                    <h3 id="question-type" style="margin:0; color: var(--text-light); font-size: 1rem;">ประเภทคำถาม</h3>
+                    <div class="quiz-progress" id="quiz-progress">ข้อ 1 / 5</div>
+                </div>
+                
+                <div id="questions-container">
+                    <!-- Questions will be injected here by JS -->
+                </div>
+
+                <div class="quiz-navigation">
+                    <button class="btn btn-secondary" id="btn-prev" onclick="prevQuestion()" disabled>ย้อนกลับ</button>
+                    <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()">ถัดไป</button>
+                </div>
+            </div>
+
+            <div id="result-screen" style="display: none;">
+                <h2>สรุปผลคะแนน</h2>
+                <div class="score-circle">
+                    <h2 id="final-score">0</h2>
+                    <p style="margin:0;">คะแนน</p>
+                </div>
+                <p id="result-feedback" style="font-size: 1.2rem; margin-bottom: 2rem;"></p>
+                
+                <div style="display: flex; gap: 1rem; justify-content: center;">
+                    <button class="btn btn-secondary" onclick="location.reload()"><i class="fa-solid fa-rotate-right"></i> ทำอีกครั้ง</button>
+                    <a href="game.html" class="btn btn-accent"><i class="fa-solid fa-gamepad"></i> ไปเล่นเกมกันต่อ</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="quiz.js"></script>
+</body>
+</html>

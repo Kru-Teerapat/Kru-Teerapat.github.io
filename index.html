@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วิทยาการคำนวณ ป.6 - อัลกอริทึมและเหตุผลเชิงตรรกะ</title>
+    <meta name="description" content="เรียนรู้วิทยาการคำนวณ ป.6 สนุกกับอัลกอริทึม เหตุผลเชิงตรรกะ และการแก้ปัญหา (Computational Thinking) พร้อมเกมและกิจกรรม Interactive">
+    <meta name="keywords" content="วิทยาการคำนวณ ป.6, อัลกอริทึม, เหตุผลเชิงตรรกะ, Computational Thinking, แก้ปัญหา, โค้ดดิ้ง">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Blobs -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">
+                <i class="fa-solid fa-code"></i>
+                <span>ComSci ป.6</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">หน้าแรก</a></li>
+                <li><a href="#lessons">บทเรียน</a></li>
+                <li><a href="quiz.html">แบบทดสอบ</a></li>
+                <li><a href="game.html">คลังเกม</a></li>
+            </ul>
+
+            <div class="user-status glass-panel">
+                <div class="user-level" id="user-level-display">Lvl 1</div>
+                <div>
+                    <span class="user-xp" id="user-xp-display">0 XP</span>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="xp-progress-bar" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>ผจญภัยในโลกของ<br><span>วิทยาการคำนวณ</span></h1>
+                    <p>เรียนรู้การแก้ปัญหาอย่างเป็นขั้นตอน การใช้เหตุผลเชิงตรรกะ และการออกแบบอัลกอริทึม ผ่านบทเรียนและเกมสุดสนุก สะสม XP เพื่ออัปเลเวลและปลดล็อก Badge!</p>
+                    <div class="hero-buttons">
+                        <a href="#lessons" class="btn btn-primary">
+                            <i class="fa-solid fa-play"></i> เริ่มเรียนเลย
+                        </a>
+                        <a href="quiz.html" class="btn btn-secondary">
+                            <i class="fa-solid fa-clipboard-question"></i> ทดสอบก่อนเรียน
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image glass-panel">
+                    <!-- Placeholder for Hero Image, you can replace this with a real image -->
+                    <div style="width: 100%; height: 350px; display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.5); border-radius: 20px;">
+                        <i class="fa-solid fa-rocket" style="font-size: 8rem; color: var(--primary);"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Info / Objectives -->
+        <section class="section-title">
+            <h2>ผลการเรียนรู้และตัวชี้วัด</h2>
+            <p>เมื่อเรียนจบหน่วยการเรียนรู้นี้ นักเรียนจะสามารถใช้เหตุผลเชิงตรรกะในการอธิบายและออกแบบวิธีการแก้ปัญหาที่พบในชีวิตประจำวันได้</p>
+        </section>
+
+        <!-- Course Map -->
+        <section id="lessons">
+            <div class="section-title" style="margin-top: 2rem;">
+                <h2>หน่วยการเรียนรู้ที่ 1</h2>
+                <p>การใช้เหตุผลเชิงตรรกะและอัลกอริทึมออกแบบการแก้ปัญหา</p>
+            </div>
+
+            <div class="module-grid">
+                <!-- Lesson 1 -->
+                <div class="module-card glass-panel">
+                    <div class="module-icon">
+                        <i class="fa-solid fa-list-ol"></i>
+                    </div>
+                    <h3>บทที่ 1: การแก้ปัญหาอย่างเป็นขั้นตอน</h3>
+                    <p>เรียนรู้ความหมายของปัญหา การวิเคราะห์ปัญหา และขั้นตอนการแก้ปัญหาในชีวิตประจำวัน</p>
+                    <a href="lesson1.html" class="btn btn-primary">เข้าสู่บทเรียน <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Lesson 2 -->
+                <div class="module-card glass-panel">
+                    <div class="module-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3>บทที่ 2: การใช้เหตุผลเชิงตรรกะ</h3>
+                    <p>ฝึกการคิดแบบเหตุและผล การเปรียบเทียบข้อมูล และการตัดสินใจจากเงื่อนไขต่างๆ</p>
+                    <a href="lesson2.html" class="btn btn-secondary">เข้าสู่บทเรียน <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Lesson 3 -->
+                <div class="module-card glass-panel">
+                    <div class="module-icon">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </div>
+                    <h3>บทที่ 3: การใช้อัลกอริทึม</h3>
+                    <p>ทำความรู้จักกับอัลกอริทึม การเขียน Flowchart และ Pseudocode เบื้องต้น</p>
+                    <a href="lesson3.html" class="btn btn-accent">เข้าสู่บทเรียน <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 สื่อการเรียนรู้วิทยาการคำนวณ ป.6 โดย ครูธีรภัทร</p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem;">พัฒนาด้วย HTML5, CSS3, JavaScript - รองรับ WCAG Accessibility</p>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
